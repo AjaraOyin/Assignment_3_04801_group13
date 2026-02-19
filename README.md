@@ -93,14 +93,14 @@ Three specialized agents with structured communication:
 
 **Implementation**: `adaptive_control.py`
 
-**Control Loop**: Observe → Reason → Decide → Act → Evaluate → Update → Repeat
+**Control Loop**: Observe -> Reason -> Decide -> Act -> Evaluate -> Update -> Repeat
 
 **Adaptive Behaviors**:
-- If groundedness < 0.5 → Re-retrieve from KB
+- If groundedness < 0.5 -> Re-retrieve from KB
 - If tool fails → Retry (max 2 times) or select alternative
-- If hallucination detected → Regenerate response
-- If iteration limit exceeded → Escalate to human
-- If confidence low → Request clarification
+- If hallucination detected -> Regenerate response
+- If iteration limit exceeded -> Escalate to human
+- If confidence low -> Request clarification
 
 ### 5. Advanced Extension: Semantic Caching (Bonus)
 
