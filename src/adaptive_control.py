@@ -4,14 +4,14 @@ Adaptive Control Module
 Implements closed-loop behavior that modifies system behavior based on feedback.
 
 Adaptive Behaviors:
-1. If groundedness < threshold → re-retrieve from KB
-2. If tool fails → retry or select alternative
-3. If iteration limit exceeded → escalate to human
-4. If plan fails → re-plan with different strategy
-5. If confidence low → request clarification
-6. If hallucination detected → regenerate response
+1. If groundedness < threshold , re-retrieve from KB
+2. If tool fails, it retries or selects an alternative
+3. If iteration limit exceeded , escalate to human
+4. If plan fails , re-plan with different strategy
+5. If confidence low , request clarification
+6. If hallucination detected , regenerate response
 
-The control loop follows: Observe → Reason → Decide → Act → Evaluate → Update → Repeat
+The control loop follows: Observe , Reason , Decide , Act , Evaluate , Update , Repeat
 
 Usage:
     from adaptive_control import AdaptiveController
@@ -82,6 +82,9 @@ class ControlConfig:
     min_kb_results: int = 1
     escalation_after_failures: int = 3
     re_retrieve_boost_k: int = 3  # How many more results to fetch on re-retrieve
+    groundedness_threshold: float = 0.5  # min_groundedness (for demo use)
+    max_tool_failures: int = 3  # Max tool failures before escalation
+    escalation_on_no_kb: bool = True  # Whether to escalate when no KB results found
 
 
 class AdaptiveController:
@@ -109,7 +112,7 @@ class AdaptiveController:
         Main control loop entry point.
         Evaluates current state and returns appropriate action.
         
-        Follows: Observe → Reason → Decide → Act
+        Follows: Observe , Reason , Decide , Act
         """
         self._log_state(state)
         
@@ -125,25 +128,45 @@ class AdaptiveController:
         
         return decision
     
+    def decide(self, state: AdaptiveState) -> AdaptiveDecision:
+        """
+        Public method to get a decision for a given state.
+        This is a simplified interface that doesn't log state.
+        Used for before/after comparison demonstrations.
+        """
+        observations = self._observe(state)
+        return self._decide(state, observations)
+    
     def _observe(self, state: AdaptiveState) -> Dict[str, Any]:
         """
         OBSERVE Phase: Analyze current state metrics.
         """
+        # Use groundedness_threshold if explicitly set, otherwise use min_groundedness
+        groundedness_threshold = self.config.groundedness_threshold if self.config.groundedness_threshold != 0.5 else self.config.min_groundedness
+        
         observations = {
-            "groundedness_ok": state.groundedness_score >= self.config.min_groundedness,
+            "groundedness_ok": state.groundedness_score >= groundedness_threshold,
             "confidence_ok": state.confidence_score >= self.config.min_confidence,
             "has_hallucination": state.hallucination_detected,
             "within_iteration_limit": state.iteration < self.config.max_iterations,
             "has_sufficient_kb_results": state.kb_results_count >= self.config.min_kb_results,
+            "no_kb_results": state.kb_results_count == 0,
             "tool_failure_rate": len(state.tool_failures) / max(len(state.tool_successes) + len(state.tool_failures), 1),
             "plan_progress": state.plan_steps_completed / max(state.plan_steps_total, 1),
             "total_failures": len(state.tool_failures) + len(state.errors),
-            "should_escalate": False
+            "should_escalate": False,
+            "should_escalate_no_kb": False
         }
         
-        # Check if should escalate
+        # Check if should escalate due to no KB results (when escalation_on_no_kb is enabled)
+        observations["should_escalate_no_kb"] = (
+            self.config.escalation_on_no_kb and observations["no_kb_results"]
+        )
+        
+        # Check if should escalate due to failures or iteration limit
         observations["should_escalate"] = (
             observations["total_failures"] >= self.config.escalation_after_failures or
+            len(state.tool_failures) >= self.config.max_tool_failures or
             not observations["within_iteration_limit"]
         )
         
@@ -162,7 +185,15 @@ class AdaptiveController:
                 parameters={"iteration": state.iteration}
             )
         
-        # Priority 2: Check for too many failures
+        # Priority 2: Check for escalation due to no KB results (when enabled)
+        if observations.get("should_escalate_no_kb", False):
+            return AdaptiveDecision(
+                action=AdaptiveAction.ESCALATE,
+                reason="No KB documentation found for this issue - escalating to human",
+                parameters={"kb_results_count": state.kb_results_count}
+            )
+        
+        # Priority 3: Check for too many failures
         if observations["should_escalate"]:
             return AdaptiveDecision(
                 action=AdaptiveAction.ESCALATE,
@@ -170,7 +201,7 @@ class AdaptiveController:
                 parameters={"failures": observations["total_failures"]}
             )
         
-        # Priority 3: Handle hallucination
+        # Priority 4: Handle hallucination
         if observations["has_hallucination"]:
             return AdaptiveDecision(
                 action=AdaptiveAction.REGENERATE_RESPONSE,
@@ -178,7 +209,7 @@ class AdaptiveController:
                 parameters={"requery_kb": True}
             )
         
-        # Priority 4: Handle low groundedness
+        # Priority 5: Handle low groundedness
         if not observations["groundedness_ok"]:
             if not observations["has_sufficient_kb_results"]:
                 return AdaptiveDecision(
@@ -196,7 +227,7 @@ class AdaptiveController:
                     parameters={"current_score": state.groundedness_score}
                 )
         
-        # Priority 5: Handle tool failures
+        # Priority 6: Handle tool failures
         if state.tool_failures:
             last_failure = state.tool_failures[-1]
             tool_name = last_failure.get("tool", "unknown")
@@ -306,7 +337,7 @@ class AdaptiveController:
 class AdaptiveAgentWrapper:
     """
     Wraps an agent with adaptive control capabilities.
-    Implements the full Observe → Reason → Decide → Act → Evaluate → Update loop.
+    Implements the full Observe , Reason , Decide , Act , Evaluate , Update loop.
     """
     
     def __init__(self, orchestrator, retrieval_module, config: Optional[ControlConfig] = None):

@@ -528,6 +528,9 @@ def load_knowledge_base() -> List[Dict[str, str]]:
     return ITKnowledgeBaseLoader.get_all_documents()
 
 
+IT_KNOWLEDGE_BASE = load_knowledge_base()
+
+
 if __name__ == "__main__":
     # Test the loader
     print("Testing IT Knowledge Base Loader...")

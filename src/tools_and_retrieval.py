@@ -2,7 +2,6 @@
 Tools and Retrieval Module
 =====================================
 Contains the tool registry and retrieval components.
-Adapted from HW2 with improvements for multi-agent architecture.
 
 Usage:
     from tools_and_retrieval import ToolRegistry, RetrievalModule, SemanticChunker

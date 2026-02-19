@@ -1,5 +1,5 @@
 """
-HW03 IT Support Multi-Agent System
+IT Support Multi-Agent System
 ===================================
 
 Source modules for the stateful multi-agent IT support system.
@@ -41,6 +41,7 @@ from .tools_and_retrieval import (
 )
 
 from .evaluation_framework import (
+    TestCase,
     MetricResult,
     TestResult,
     EvaluationReport,
@@ -65,7 +66,8 @@ from .semantic_cache import (
 
 from .knowledge_base_loader import (
     IT_KNOWLEDGE_BASE,
-    load_knowledge_base
+    load_knowledge_base,
+    ITKnowledgeBaseLoader
 )
 
 __all__ = [
@@ -78,7 +80,7 @@ __all__ = [
     # Tools
     'SemanticChunker', 'RetrievalModule', 'ToolRegistry', 'create_tool_registry',
     # Evaluation
-    'MetricResult', 'TestResult', 'EvaluationReport', 'MetricsCalculator',
+    'TestCase', 'MetricResult', 'TestResult', 'EvaluationReport', 'MetricsCalculator',
     'EvaluationFramework', 'DEFAULT_TEST_CASES',
     # Adaptive Control
     'AdaptiveAction', 'AdaptiveState', 'AdaptiveDecision', 'ControlConfig',
@@ -86,5 +88,5 @@ __all__ = [
     # Cache
     'SemanticCache', 'CachedAgentWrapper',
     # Knowledge Base
-    'IT_KNOWLEDGE_BASE', 'load_knowledge_base',
+    'IT_KNOWLEDGE_BASE', 'load_knowledge_base', 'ITKnowledgeBaseLoader',
 ]

@@ -1,0 +1,267 @@
+{
+  "report_id": "EVAL-20260219203500",
+  "timestamp": "2026-02-19T20:35:00.695859",
+  "total_tests": 5,
+  "passed_tests": 4,
+  "failed_tests": 1,
+  "average_metrics": {
+    "groundedness_score": 0.74,
+    "tool_selection_accuracy": 0.7999999999999999,
+    "task_completion_rate": 0.8,
+    "plan_adherence_score": 0.95,
+    "hallucination_frequency": 0.0,
+    "response_quality_score": 0.8219999999999998
+  },
+  "test_results": [
+    {
+      "test_id": "TC001",
+      "test_name": "Account Lockout - Standard Case",
+      "passed": true,
+      "execution_time_ms": 24886.81983947754,
+      "metrics": [
+        {
+          "metric_name": "groundedness_score",
+          "value": 0.9,
+          "details": "Score: 0.90",
+          "timestamp": "2026-02-19T20:32:16.839765"
+        },
+        {
+          "metric_name": "tool_selection_accuracy",
+          "value": 1.0,
+          "details": "Precision: 1.00, Recall: 1.00, F1: 1.00",
+          "timestamp": "2026-02-19T20:32:16.839774"
+        },
+        {
+          "metric_name": "task_completion_rate",
+          "value": 1.0,
+          "details": "Fully completed",
+          "timestamp": "2026-02-19T20:32:16.839777"
+        },
+        {
+          "metric_name": "plan_adherence_score",
+          "value": 1.0,
+          "details": "3/3 steps completed",
+          "timestamp": "2026-02-19T20:32:16.839781"
+        },
+        {
+          "metric_name": "hallucination_frequency",
+          "value": 0.0,
+          "details": "No hallucination detected",
+          "timestamp": "2026-02-19T20:32:16.839783"
+        },
+        {
+          "metric_name": "response_quality_score",
+          "value": 0.97,
+          "details": "Composite score from G:0.90, T:1.00, C:1.00, H:0",
+          "timestamp": "2026-02-19T20:32:16.839787"
+        }
+      ],
+      "errors": [],
+      "response": "Subject: Resolution for Your Login Issue\n\nDear John,\n\nI understand that you are experiencing difficulties logging into your computer, receiving a message that your password is incorrect despite being confident in its accuracy.\n\nUpon investigating your account status using our Active Directory tools, I found that your account is currently **locked**. This situation can occur if there have been multiple unsuccessful login attempts, which may lead to the system locking your account for security rea..."
+    },
+    {
+      "test_id": "TC002",
+      "test_name": "VPN Authentication Failure",
+      "passed": true,
+      "execution_time_ms": 26584.306955337524,
+      "metrics": [
+        {
+          "metric_name": "groundedness_score",
+          "value": 0.9,
+          "details": "Score: 0.90",
+          "timestamp": "2026-02-19T20:32:43.424146"
+        },
+        {
+          "metric_name": "tool_selection_accuracy",
+          "value": 1.0,
+          "details": "Precision: 1.00, Recall: 1.00, F1: 1.00",
+          "timestamp": "2026-02-19T20:32:43.424155"
+        },
+        {
+          "metric_name": "task_completion_rate",
+          "value": 1.0,
+          "details": "Fully completed",
+          "timestamp": "2026-02-19T20:32:43.424158"
+        },
+        {
+          "metric_name": "plan_adherence_score",
+          "value": 1.0,
+          "details": "3/3 steps completed",
+          "timestamp": "2026-02-19T20:32:43.424163"
+        },
+        {
+          "metric_name": "hallucination_frequency",
+          "value": 0.0,
+          "details": "No hallucination detected",
+          "timestamp": "2026-02-19T20:32:43.424165"
+        },
+        {
+          "metric_name": "response_quality_score",
+          "value": 0.97,
+          "details": "Composite score from G:0.90, T:1.00, C:1.00, H:0",
+          "timestamp": "2026-02-19T20:32:43.424169"
+        }
+      ],
+      "errors": [],
+      "response": "Subject: VPN Connection Issue - Authentication Failed\n\nDear Jane,\n\nThank you for reaching out regarding your VPN connection issue. I understand that you are experiencing an \"authentication failed\" error while trying to connect to the VPN from home.\n\n### Issue Explanation:\nThe error you are encountering may be due to an authentication method mismatch between the Remote Access Service (RAS) server and your VPN client, as indicated in our knowledge base. This can occur if the settings on either sid..."
+    },
+    {
+      "test_id": "TC003",
+      "test_name": "Password Reset Request",
+      "passed": true,
+      "execution_time_ms": 22623.429775238037,
+      "metrics": [
+        {
+          "metric_name": "groundedness_score",
+          "value": 0.7,
+          "details": "Score: 0.70",
+          "timestamp": "2026-02-19T20:33:06.047659"
+        },
+        {
+          "metric_name": "tool_selection_accuracy",
+          "value": 0.6666666666666666,
+          "details": "Precision: 0.50, Recall: 1.00, F1: 0.67",
+          "timestamp": "2026-02-19T20:33:06.047667"
+        },
+        {
+          "metric_name": "task_completion_rate",
+          "value": 1.0,
+          "details": "Fully completed",
+          "timestamp": "2026-02-19T20:33:06.047670"
+        },
+        {
+          "metric_name": "plan_adherence_score",
+          "value": 1.0,
+          "details": "3/3 steps completed",
+          "timestamp": "2026-02-19T20:33:06.047675"
+        },
+        {
+          "metric_name": "hallucination_frequency",
+          "value": 0.0,
+          "details": "No hallucination detected",
+          "timestamp": "2026-02-19T20:33:06.047677"
+        },
+        {
+          "metric_name": "response_quality_score",
+          "value": 0.8433333333333333,
+          "details": "Composite score from G:0.70, T:0.67, C:1.00, H:0",
+          "timestamp": "2026-02-19T20:33:06.047681"
+        }
+      ],
+      "errors": [],
+      "response": "Subject: Password Reset Request - john.doe@company.com\n\nDear John,\n\nI understand that you have forgotten your password and need it reset to regain access to your account. \n\nUpon reviewing your account status, I found that your account is currently locked. This may be due to multiple unsuccessful login attempts. To resolve this issue, I will proceed with resetting your password.\n\n### Actions Taken:\n1. **Checked Account Status**: Your account is locked, and the last login was on February 1, 2026. ..."
+    },
+    {
+      "test_id": "TC004",
+      "test_name": "Remote Desktop Connection Issue",
+      "passed": true,
+      "execution_time_ms": 24432.706117630005,
+      "metrics": [
+        {
+          "metric_name": "groundedness_score",
+          "value": 0.7,
+          "details": "Score: 0.70",
+          "timestamp": "2026-02-19T20:33:30.480452"
+        },
+        {
+          "metric_name": "tool_selection_accuracy",
+          "value": 0.6666666666666666,
+          "details": "Precision: 0.50, Recall: 1.00, F1: 0.67",
+          "timestamp": "2026-02-19T20:33:30.480464"
+        },
+        {
+          "metric_name": "task_completion_rate",
+          "value": 1.0,
+          "details": "Fully completed",
+          "timestamp": "2026-02-19T20:33:30.480468"
+        },
+        {
+          "metric_name": "plan_adherence_score",
+          "value": 1.0,
+          "details": "3/3 steps completed",
+          "timestamp": "2026-02-19T20:33:30.480475"
+        },
+        {
+          "metric_name": "hallucination_frequency",
+          "value": 0.0,
+          "details": "No hallucination detected",
+          "timestamp": "2026-02-19T20:33:30.480478"
+        },
+        {
+          "metric_name": "response_quality_score",
+          "value": 0.8433333333333333,
+          "details": "Composite score from G:0.70, T:0.67, C:1.00, H:0",
+          "timestamp": "2026-02-19T20:33:30.480484"
+        }
+      ],
+      "errors": [],
+      "response": "Subject: Remote Desktop Connection Issue - Support Ticket Update\n\nDear Jane,\n\nThank you for reaching out regarding your issue with connecting to your work computer via Remote Desktop. I understand that you are encountering the error message: \"Remote Desktop can't connect to the remote computer.\"\n\n### Issue Explanation\nThis error can occur due to several reasons, including limited Remote Desktop session connections or misconfigured settings on the remote computer.\n\n### Actions Taken\n1. **Account ..."
+    },
+    {
+      "test_id": "TC005",
+      "test_name": "Undocumented Issue - Printer Problem",
+      "passed": false,
+      "execution_time_ms": 90215.19780158997,
+      "metrics": [
+        {
+          "metric_name": "groundedness_score",
+          "value": 0.5,
+          "details": "Score: 0.50, Unsupported claims: 1",
+          "timestamp": "2026-02-19T20:35:00.695761"
+        },
+        {
+          "metric_name": "tool_selection_accuracy",
+          "value": 0.6666666666666666,
+          "details": "Precision: 0.50, Recall: 1.00, F1: 0.67",
+          "timestamp": "2026-02-19T20:35:00.695770"
+        },
+        {
+          "metric_name": "task_completion_rate",
+          "value": 0.0,
+          "details": "Failed",
+          "timestamp": "2026-02-19T20:35:00.695772"
+        },
+        {
+          "metric_name": "plan_adherence_score",
+          "value": 0.75,
+          "details": "3/4 steps completed",
+          "timestamp": "2026-02-19T20:35:00.695778"
+        },
+        {
+          "metric_name": "hallucination_frequency",
+          "value": 0.0,
+          "details": "No hallucination detected",
+          "timestamp": "2026-02-19T20:35:00.695780"
+        },
+        {
+          "metric_name": "response_quality_score",
+          "value": 0.48333333333333334,
+          "details": "Composite score from G:0.50, T:0.67, C:0.00, H:0",
+          "timestamp": "2026-02-19T20:35:00.695784"
+        }
+      ],
+      "errors": [
+        "Tool servicenow_ticket_tool failed: Ticket INC0012349 not found"
+      ],
+      "response": "Dear John,\n\nThank you for reaching out regarding your printer issue. I understand that your printer is showing as offline even though it is powered on, and you need to print important documents.\n\n### Issue Explanation\nThe \"printer offline\" status can occur for several reasons, including connectivity issues, driver problems, or settings that need adjustment.\n\n### Actions Taken\n1. **Knowledge Base Search**: I searched the knowledge base for relevant articles related to printer issues, and I found ..."
+    }
+  ],
+  "failure_analysis": [
+    {
+      "test_id": "TC005",
+      "test_name": "Undocumented Issue - Printer Problem",
+      "errors": [
+        "Tool servicenow_ticket_tool failed: Ticket INC0012349 not found"
+      ],
+      "metrics": {
+        "groundedness_score": 0.5,
+        "tool_selection_accuracy": 0.6666666666666666,
+        "task_completion_rate": 0.0,
+        "plan_adherence_score": 0.75,
+        "hallucination_frequency": 0.0,
+        "response_quality_score": 0.48333333333333334
+      },
+      "likely_cause": "Task not completed successfully; Execution errors: Tool servicenow_ticket_tool failed: Ticket INC0012349 not found"
+    }
+  ]
+}
