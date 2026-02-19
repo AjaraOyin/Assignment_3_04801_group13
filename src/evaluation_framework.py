@@ -370,7 +370,7 @@ class EvaluationFramework:
             self.test_results.append(result)
             
             # Print result summary
-            status = "✓ PASSED" if result.passed else "✗ FAILED"
+            status = "    PASSED" if result.passed else "✗ FAILED"
             print(f"  Status: {status}")
             for metric in result.metrics[:3]:  # Show top 3 metrics
                 print(f"    - {metric.metric_name}: {metric.value:.2f}")
