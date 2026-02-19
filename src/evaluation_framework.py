@@ -298,22 +298,18 @@ class EvaluationFramework:
         # Check if this is an expected escalation case (e.g., undocumented issues)
         is_expected_escalation = test_case.expected_resolution == "escalated"
         
-        # Check if the system actually escalated (indicated by adaptive control decision)
+        # Check if the system actually escalated 
         adaptive_control = agent_output.get("adaptive_control", {})
         final_decision = adaptive_control.get("final_decision", {})
         actually_escalated = final_decision.get("action") == "escalate"
         
         if is_expected_escalation:
-            # For expected escalation cases (like TC005 - undocumented printer issue):
-            # - Pass if system correctly identified it should escalate
-            # - Fail if system tried to resolve without proper KB coverage
             passed = (
-                actually_escalated or  # System correctly escalated
-                groundedness.value < 0.5 or  # System recognized low confidence
-                (groundedness.value <= 0.5 and "escalat" in agent_output.get("final_response", "").lower())  # Response mentions escalation
+                actually_escalated or  
+                groundedness.value < 0.5  # Must be strictly less than threshold
             )
-            if not passed and groundedness.value >= 0.5:
-                # System "resolved" an undocumented issue - this is a failure
+            if not passed:
+                # System "resolved" an undocumented issue without escalation - this is a failure
                 errors.append("Expected escalation for undocumented issue, but system attempted to resolve")
         else:
             # Standard pass criteria for normal test cases
